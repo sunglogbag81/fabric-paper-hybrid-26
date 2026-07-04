@@ -1,0 +1,3 @@
+package kr.gamparda.hybrid;
+import kr.gamparda.hybrid.bridge.*;import org.junit.jupiter.api.Test;import java.util.concurrent.atomic.AtomicInteger;import static org.assertj.core.api.Assertions.*;
+class BridgeTest { @Test void commandEventAndServiceRegistriesWork(){ var c=new HybridCommandRegistry(); c.register("hybridtest","test", args -> true); assertThat(c.command("HYBRIDTEST")).isPresent(); var e=new HybridEventBus(); var n=new AtomicInteger(); e.listen(HybridEventBus.PLAYER_JOIN, x -> n.incrementAndGet()); assertThat(e.call(HybridEventBus.PLAYER_JOIN, new Object())).isEqualTo(1); assertThat(n.get()).isEqualTo(1); var s=new HybridServicesManager(); s.register(String.class,"vault-like-service"); assertThat(s.load(String.class)).contains("vault-like-service"); }}

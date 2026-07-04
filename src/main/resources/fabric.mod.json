@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "fabric-paper-hybrid26",
+  "version": "${project.version}",
+  "name": "Fabric Paper Hybrid 26",
+  "description": "Fabric-hosted Bukkit/Paper 26.2 compatibility layer research prototype.",
+  "authors": ["gamparda", "Hermes Agent"],
+  "environment": "server",
+  "entrypoints": { "main": ["kr.gamparda.hybrid.fabric.FabricHybridEntrypoint"] },
+  "depends": { "fabricloader": ">=0.17.0", "java": ">=25" }
+}
