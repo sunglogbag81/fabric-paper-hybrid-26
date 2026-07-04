@@ -6,7 +6,7 @@ Fabric + Paper API 26.2 hybrid bucket research prototype.
 
 This repository starts a Fabric-hosted Bukkit/Paper compatibility layer targeting Paper API `26.2.build.47-alpha` and Java 25.
 
-## Implemented in this commit
+## Implemented so far
 
 - Fabric mod metadata and server entrypoint.
 - `plugins/` discovery.
@@ -18,8 +18,11 @@ This repository starts a Fabric-hosted Bukkit/Paper compatibility layer targetin
 - scheduler model with immediate/delayed/repeating tasks.
 - services registry model for Vault/LuckPerms-style service wiring.
 - compatibility matrix for phase-3 targets: LuckPerms, Vault, PlaceholderAPI, EssentialsX, WorldEdit, ProtocolLib.
+- WorldEdit 7.4.4 / Minecraft 26.2 native Fabric run plan.
+- `scripts/bootstrap-worldedit-fabric-server.sh` to prepare a runnable Fabric 26.2 server with Fabric API, WorldEdit Fabric, and this hybrid mod.
+- Bukkit WorldEdit plugin detection with explicit blocked status until the CraftBukkit runtime bridge exists.
 - Craft wrapper placeholders for `CraftServer`, `CraftPlayer`, `CraftWorld`, `CraftEntity`.
-- unit tests for descriptor parsing, scheduler, lifecycle, services, and command registration.
+- unit tests for descriptor parsing, scheduler, lifecycle, services, command registration, and WorldEdit planning.
 
 ## What this is not yet
 
@@ -39,6 +42,25 @@ mvn test package
 ```
 
 Requires Java 25.
+
+## Prepare a WorldEdit-capable Fabric 26.2 smoke server
+
+WorldEdit already ships an official Fabric mod for Minecraft 26.2. Until the Bukkit plugin runtime bridge is complete, this is the honest runnable WorldEdit path:
+
+```bash
+./scripts/bootstrap-worldedit-fabric-server.sh
+cd run/worldedit-fabric-26.2
+java -Xms1G -Xmx2G -jar fabric-server-launch.jar nogui
+```
+
+The script installs:
+
+- Fabric server for Minecraft 26.2
+- Fabric API `0.154.0+26.2`
+- WorldEdit Fabric `7.4.4`
+- this hybrid mod jar
+
+The Bukkit WorldEdit plugin jar is detected by the compatibility service, but is marked `BLOCKED_BUKKIT_RUNTIME` until the CraftBukkit/Paper server bootstrap, world adapters, block adapters, permissions, and command map are implemented deeply enough.
 
 ## Roadmap
 

@@ -4,6 +4,7 @@ import kr.gamparda.hybrid.bridge.*;
 import kr.gamparda.hybrid.compat.*;
 import kr.gamparda.hybrid.plugin.*;
 import kr.gamparda.hybrid.scheduler.HybridScheduler;
+import kr.gamparda.hybrid.worldedit.WorldEditCompatibilityService;
 
 import java.nio.file.*;
 import java.util.*;
@@ -19,6 +20,7 @@ public final class HybridRuntime {
     private final HybridEventBus events = new HybridEventBus();
     private final HybridServicesManager services = new HybridServicesManager();
     private final CompatibilityMatrix compatibilityMatrix = CompatibilityMatrix.defaultMatrix();
+    private final WorldEditCompatibilityService worldEdit = new WorldEditCompatibilityService();
     private boolean booted;
 
     private HybridRuntime(Path root, Consumer<String> info, Consumer<String> warn) {
@@ -53,6 +55,7 @@ public final class HybridRuntime {
     public HybridEventBus events() { return events; }
     public HybridServicesManager services() { return services; }
     public CompatibilityMatrix compatibilityMatrix() { return compatibilityMatrix; }
+    public WorldEditCompatibilityService worldEdit() { return worldEdit; }
 
     public String statusReport() {
         return "booted=" + booted + ", plugins=" + pluginManager.plugins().size()

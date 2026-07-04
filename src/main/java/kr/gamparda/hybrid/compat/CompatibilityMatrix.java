@@ -12,7 +12,7 @@ public final class CompatibilityMatrix {
             new CompatibilityTarget("Vault", CompatibilityLevel.SCAFFOLDED, "economy/permission/chat service facade planned"),
             new CompatibilityTarget("PlaceholderAPI", CompatibilityLevel.SCAFFOLDED, "expansion registry bridge planned"),
             new CompatibilityTarget("EssentialsX", CompatibilityLevel.PLANNED, "requires command sender, teleport, economy and config compatibility"),
-            new CompatibilityTarget("WorldEdit", CompatibilityLevel.PLANNED, "requires world/block/session adapters"),
+            new CompatibilityTarget("WorldEdit", CompatibilityLevel.PARTIAL, "native Fabric WorldEdit 7.4.4 run path is scripted; Bukkit plugin runtime still needs CraftBukkit adapters"),
             new CompatibilityTarget("ProtocolLib", CompatibilityLevel.BLOCKED, "packet bridge intentionally deferred")
         ));
     }
